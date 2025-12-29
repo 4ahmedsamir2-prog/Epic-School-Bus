@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epic School Bus System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- DARK MODE TOGGLE -->
+<button id="darkModeBtn">🌙</button>
+
+<!-- LOADING PAGE -->
+<div id="loadingPage" class="loading-page">
+    <div class="loader"></div>
+    <h2>Loading Epic School Bus...</h2>
+</div>
+
+<!-- LOGIN FORM -->
+<div id="loginForm" class="login-form" style="display:none;">
+    <div class="form-container">
+        <h2>Welcome to Epic School Bus</h2>
+        <div class="eye-container">
+            <div class="eye" id="eyeLeft">
+                <div class="pupil"></div>
+            </div>
+            <div class="eye" id="eyeRight">
+                <div class="pupil"></div>
+            </div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="fullName" placeholder="Full Name">
+            <input type="text" id="phoneNumber" placeholder="Phone Number">
+            <input type="email" id="email" placeholder="Email">
+            <button onclick="submitFullForm()">Next</button>
+        </div>
+    </div>
+</div>
+
+<!-- ROLE SELECTION -->
+<div id="rolePage" class="role-page" style="display:none;">
+    <h2>Select Your Role</h2>
+    <div class="role-buttons-column">
+        <button id="creatorBtn" onclick="openSection('creator')">Creator Info</button>
+        <button id="studentBtn" onclick="openSection('student')">Student</button>
+        <button id="driverBtn" onclick="openSection('driver')">Driver</button>
+    </div>
+</div>
+
+<!-- CREATOR INFO -->
+<section id="creatorSection" class="section" style="display:none;">
+    <h2>Creator Info</h2>
+    <div class="creator-form fade-in-column">
+        <input type="text" value="FARES MAHMOUD" readonly>
+        <input type="text" value="01227762293" readonly>
+        <input type="email" value="FRS15911@GMAIL.COM" readonly>
+        <button onclick="backToRolePage()">Back to Role Selection</button>
+    </div>
+</section>
+
+<!-- STUDENTS SECTION -->
+<section id="studentsSection" class="section" style="display:none;">
+    <h2>Students Area</h2>
+    <div class="student-form fade-in-column">
+        <input type="text" placeholder="Student Name" id="studentName">
+        <input type="text" placeholder="Phone Number" id="studentPhone">
+        <input type="text" placeholder="Grade/Class" id="studentGrade">
+        <input type="email" placeholder="Email" id="studentEmail">
+        <select id="studentLocation">
+            <option value="">Select Location</option>
+            <option value="المنصورة">المنصورة</option>
+            <option value="الشيخ زايد">الشيخ زايد</option>
+            <option value="الغربية">الغربية</option>
+            <option value="المنيا">المنيا</option>
+            <option value="مدينة ناصر">مدينة ناصر</option>
+        </select>
+        <button onclick="addStudent(this)">Add Student</button>
+        <span id="studentSaved" class="saved-text">✅ Student Saved!</span>
+        <button onclick="backToRolePage()">Back to Role Selection</button>
+    </div>
+</section>
+
+<!-- DRIVERS SECTION -->
+<section id="driversSection" class="section" style="display:none;">
+    <h2>Drivers Area</h2>
+    <div class="driver-form fade-in-column">
+        <input type="text" placeholder="Driver Name" id="driverName">
+        <input type="text" placeholder="Phone Number" id="driverPhone">
+        <input type="text" placeholder="Bus Number" id="busNumber">
+        <select id="driverLocation">
+            <option value="">Select Location</option>
+            <option value="المنصورة">المنصورة</option>
+            <option value="الشيخ زايد">الشيخ زايد</option>
+            <option value="الغربية">الغربية</option>
+            <option value="المنيا">المنيا</option>
+            <option value="مدينة ناصر">مدينة ناصر</option>
+        </select>
+
+        <button onclick="addDriver(this)">Add Driver</button>
+        <span id="driverSaved" class="saved-text">✅ Driver Saved!</span>
+        <button onclick="backToRolePage()">Back to Role Selection</button>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="finalDashboard" class="section" style="display:none;">
+    <h2>Unified Dashboard</h2>
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+        <div class="card">
+            <h3>Total Drivers</h3>
+            <p id="totalDrivers">0</p>
+        </div>
+    </div>
+
+    <h3>Students List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Bus</th>
+                <th>Driver</th>
+            </tr>
+        </thead>
+        <tbody id="dashboardStudentsBody"></tbody>
+    </table>
+
+    <h3>Drivers List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Bus</th>
+                <th>Assigned Students</th>
+            </tr>
+        </thead>
+        <tbody id="dashboardDriversBody"></tbody>
+    </table>
+    <button id="backToRolesFromDashboard" onclick="backToRolePage()" style="margin-top:30px;">
+        ⬅ Back to Role Selection
+    </button>
+</section>
+
+<!-- PROFILE POPUP -->
+<div id="profilePopup" class="profile-popup">
+    <div class="popup-content">
+        <span class="close-btn" onclick="closeProfilePopup()">✖</span>
+        <h3 id="profileName"></h3>
+        <p id="profilePhone"></p>
+        <p id="profileEmail"></p>
+        <p id="profileGrade"></p>
+        <p id="profileBus"></p>
+        <p id="profileDriver"></p>
+    </div>
+</div>
+
+<!-- DARK MODE POPUP -->
+<div id="darkPopup" class="dark-popup">Welcome to Dark/Light Mode!</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
